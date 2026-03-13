@@ -129,4 +129,4 @@ MIT License — free to use, modify, and distribute.
 
 ---
 
-*Built by [your-name] · Dushanbe, Tajikistan*
+*Built by [Aslisho] · Dushanbe, Tajikistan*
