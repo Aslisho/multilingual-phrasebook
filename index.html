@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Phrasebook — EN · RU · TG</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0f0e0c;
+      --surface: #1a1814;
+      --card: #211f1b;
+      --border: #2e2b24;
+      --gold: #c9a84c;
+      --gold-dim: #8a6e2f;
+      --rust: #b85c38;
+      --teal: #3a8a7e;
+      --text: #e8e0d0;
+      --text-dim: #8a8070;
+      --text-muted: #4a4540;
+      --en: #c9a84c;
+      --ru: #b85c38;
+      --tg: #3a8a7e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'IBM Plex Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(201,168,76,0.015) 40px, rgba(201,168,76,0.015) 41px),
+        repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(201,168,76,0.015) 40px, rgba(201,168,76,0.015) 41px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      padding: 56px 0 40px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .header-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--gold-dim);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    h1 .accent { color: var(--gold); }
+
+    .lang-badges {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .lang-badge {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 2px;
+      letter-spacing: 0.1em;
+      font-weight: 500;
+    }
+
+    .badge-en { background: rgba(201,168,76,0.12); color: var(--en); border: 1px solid rgba(201,168,76,0.25); }
+    .badge-ru { background: rgba(184,92,56,0.12); color: var(--ru); border: 1px solid rgba(184,92,56,0.25); }
+    .badge-tg { background: rgba(58,138,126,0.12); color: var(--tg); border: 1px solid rgba(58,138,126,0.25); }
+
+    .ornament {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.08;
+      width: 120px;
+      height: 120px;
+    }
+
+    .search-section { padding: 32px 0 24px; }
+
+    .search-wrap { position: relative; }
+
+    .search-icon {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 16px;
+      pointer-events: none;
+    }
+
+    #search {
+      width: 100%;
+      padding: 16px 18px 16px 48px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text);
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    #search:focus { border-color: var(--gold-dim); }
+    #search::placeholder { color: var(--text-muted); }
+
+    .categories {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .cat-btn {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      padding: 7px 14px;
+      border-radius: 2px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-dim);
+      cursor: pointer;
+      transition: all 0.15s;
+      text-transform: uppercase;
+    }
+
+    .cat-btn:hover { border-color: var(--gold-dim); color: var(--gold); }
+    .cat-btn.active {
+      background: var(--gold);
+      color: var(--bg);
+      border-color: var(--gold);
+      font-weight: 500;
+    }
+
+    .stats-bar {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 0 0 20px;
+      letter-spacing: 0.05em;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      padding-bottom: 60px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: transform 0.15s, border-color 0.15s;
+      animation: fadeIn 0.3s ease both;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: #3a3530;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-category {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 10px 16px 0;
+      color: var(--text-muted);
+    }
+
+    .phrase-row {
+      padding: 10px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .phrase-row + .phrase-row { border-top: 1px solid var(--border); }
+
+    .lang-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      font-weight: 500;
+      min-width: 26px;
+      padding-top: 2px;
+      text-transform: uppercase;
+    }
+
+    .lang-label.en { color: var(--en); }
+    .lang-label.ru { color: var(--ru); }
+    .lang-label.tg { color: var(--tg); }
+
+    .phrase-text { font-size: 14px; line-height: 1.5; color: var(--text); }
+    .phrase-text.ru { font-size: 13.5px; }
+    .phrase-text.tg { font-size: 13.5px; }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 80px 0;
+      color: var(--text-muted);
+    }
+
+    .empty-icon { font-size: 40px; margin-bottom: 16px; opacity: 0.4; }
+    .empty p { font-family: 'IBM Plex Mono', monospace; font-size: 13px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 600px) {
+      .ornament { display: none; }
+      .grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="header-tag">Open Source Phrasebook · v1.0</div>
+    <h1>Phrase<span class="accent">book</span></h1>
+    <div class="lang-badges">
+      <span class="lang-badge badge-en">English</span>
+      <span class="lang-badge badge-ru">Русский</span>
+      <span class="lang-badge badge-tg">Тоҷикӣ</span>
+    </div>
+    <svg class="ornament" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="50,5 95,27.5 95,72.5 50,95 5,72.5 5,27.5" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+      <polygon points="50,18 82,34 82,66 50,82 18,66 18,34" stroke="#c9a84c" stroke-width="1" fill="none"/>
+      <circle cx="50" cy="50" r="15" stroke="#c9a84c" stroke-width="1" fill="none"/>
+      <line x1="50" y1="5" x2="50" y2="18" stroke="#c9a84c" stroke-width="1"/>
+      <line x1="50" y1="82" x2="50" y2="95" stroke="#c9a84c" stroke-width="1"/>
+      <line x1="5" y1="27.5" x2="18" y2="34" stroke="#c9a84c" stroke-width="1"/>
+      <line x1="82" y1="34" x2="95" y2="27.5" stroke="#c9a84c" stroke-width="1"/>
+      <line x1="5" y1="72.5" x2="18" y2="66" stroke="#c9a84c" stroke-width="1"/>
+      <line x1="82" y1="66" x2="95" y2="72.5" stroke="#c9a84c" stroke-width="1"/>
+    </svg>
+  </header>
+
+  <div class="search-section">
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="search" placeholder="Search in any language…" autocomplete="off" spellcheck="false"/>
+    </div>
+    <div class="categories" id="categories"></div>
+  </div>
+
+  <div class="stats-bar" id="stats"></div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="container">
+  <footer>
+    <span>Built with HTML · CSS · JS</span>
+    <span>EN · RU · TG · Open Source</span>
+  </footer>
+</div>
+
+<script>
+// ─────────────────────────────────────────────
+//  PHRASE DATA  (150+ phrases)
+//  To add: { category: "Name", en: "...", ru: "...", tg: "..." }
+// ─────────────────────────────────────────────
+const phrases = [
+
+  // ── GREETINGS (10) ──────────────────────────
+  { category: "Greetings", en: "Hello", ru: "Привет", tg: "Салом" },
+  { category: "Greetings", en: "Good morning", ru: "Доброе утро", tg: "Субҳ ба хайр" },
+  { category: "Greetings", en: "Good afternoon", ru: "Добрый день", tg: "Рӯз ба хайр" },
+  { category: "Greetings", en: "Good evening", ru: "Добрый вечер", tg: "Шом ба хайр" },
+  { category: "Greetings", en: "Good night", ru: "Спокойной ночи", tg: "Шаби хуш" },
+  { category: "Greetings", en: "How are you?", ru: "Как дела?", tg: "Чӣ хел аст?" },
+  { category: "Greetings", en: "I am fine, thank you", ru: "Я в порядке, спасибо", tg: "Хуб, ташаккур" },
+  { category: "Greetings", en: "Goodbye", ru: "До свидания", tg: "Хайр" },
+  { category: "Greetings", en: "See you later", ru: "До встречи", tg: "То дидор" },
+  { category: "Greetings", en: "Nice to meet you", ru: "Приятно познакомиться", tg: "Хурсанд аз шиносоӣ" },
+
+  // ── BASICS (15) ─────────────────────────────
+  { category: "Basics", en: "Yes", ru: "Да", tg: "Бале" },
+  { category: "Basics", en: "No", ru: "Нет", tg: "Не" },
+  { category: "Basics", en: "Maybe", ru: "Может быть", tg: "Шояд" },
+  { category: "Basics", en: "Please", ru: "Пожалуйста", tg: "Лутфан" },
+  { category: "Basics", en: "Thank you", ru: "Спасибо", tg: "Ташаккур" },
+  { category: "Basics", en: "Thank you very much", ru: "Большое спасибо", tg: "Хеле ташаккур" },
+  { category: "Basics", en: "You are welcome", ru: "Пожалуйста", tg: "Хеч гап не" },
+  { category: "Basics", en: "Sorry / Excuse me", ru: "Извините", tg: "Бубахшед" },
+  { category: "Basics", en: "I don't understand", ru: "Я не понимаю", tg: "Ман намефаҳмам" },
+  { category: "Basics", en: "Can you repeat that?", ru: "Вы можете повторить?", tg: "Такрор карда метавонед?" },
+  { category: "Basics", en: "Please speak slowly", ru: "Говорите медленнее, пожалуйста", tg: "Лутфан оҳиста гап занед" },
+  { category: "Basics", en: "I don't speak Tajik", ru: "Я не говорю по-таджикски", tg: "Ман тоҷикӣ намедонам" },
+  { category: "Basics", en: "Do you speak English?", ru: "Вы говорите по-английски?", tg: "Шумо англисӣ медонед?" },
+  { category: "Basics", en: "I speak a little Russian", ru: "Я немного говорю по-русски", tg: "Ман каме русӣ медонам" },
+  { category: "Basics", en: "What does this mean?", ru: "Что это значит?", tg: "Ин чӣ маъно дорад?" },
+
+  // ── NUMBERS (15) ────────────────────────────
+  { category: "Numbers", en: "Zero", ru: "Ноль", tg: "Сифр" },
+  { category: "Numbers", en: "One", ru: "Один", tg: "Як" },
+  { category: "Numbers", en: "Two", ru: "Два", tg: "Ду" },
+  { category: "Numbers", en: "Three", ru: "Три", tg: "Се" },
+  { category: "Numbers", en: "Four", ru: "Четыре", tg: "Чор" },
+  { category: "Numbers", en: "Five", ru: "Пять", tg: "Панҷ" },
+  { category: "Numbers", en: "Six", ru: "Шесть", tg: "Шаш" },
+  { category: "Numbers", en: "Seven", ru: "Семь", tg: "Ҳафт" },
+  { category: "Numbers", en: "Eight", ru: "Восемь", tg: "Ҳашт" },
+  { category: "Numbers", en: "Nine", ru: "Девять", tg: "Нӯҳ" },
+  { category: "Numbers", en: "Ten", ru: "Десять", tg: "Даҳ" },
+  { category: "Numbers", en: "Twenty", ru: "Двадцать", tg: "Бист" },
+  { category: "Numbers", en: "Fifty", ru: "Пятьдесят", tg: "Панҷоҳ" },
+  { category: "Numbers", en: "One hundred", ru: "Сто", tg: "Сад" },
+  { category: "Numbers", en: "One thousand", ru: "Тысяча", tg: "Ҳазор" },
+
+  // ── TIME (10) ───────────────────────────────
+  { category: "Time", en: "What time is it?", ru: "Который час?", tg: "Соат чанд?" },
+  { category: "Time", en: "Today", ru: "Сегодня", tg: "Имрӯз" },
+  { category: "Time", en: "Yesterday", ru: "Вчера", tg: "Дирӯз" },
+  { category: "Time", en: "Tomorrow", ru: "Завтра", tg: "Фардо" },
+  { category: "Time", en: "Morning", ru: "Утро", tg: "Субҳ" },
+  { category: "Time", en: "Afternoon", ru: "День", tg: "Рӯз" },
+  { category: "Time", en: "Evening", ru: "Вечер", tg: "Шом" },
+  { category: "Time", en: "Night", ru: "Ночь", tg: "Шаб" },
+  { category: "Time", en: "Week", ru: "Неделя", tg: "Ҳафта" },
+  { category: "Time", en: "Month", ru: "Месяц", tg: "Моҳ" },
+
+  // ── TRAVEL (20) ─────────────────────────────
+  { category: "Travel", en: "Where is the train station?", ru: "Где вокзал?", tg: "Истгоҳи роҳи оҳан куҷост?" },
+  { category: "Travel", en: "Where is the airport?", ru: "Где аэропорт?", tg: "Фурудгоҳ куҷост?" },
+  { category: "Travel", en: "Where is the bus stop?", ru: "Где автобусная остановка?", tg: "Истгоҳи автобус куҷост?" },
+  { category: "Travel", en: "How much does this cost?", ru: "Сколько это стоит?", tg: "Ин чанд пул?" },
+  { category: "Travel", en: "I would like a ticket", ru: "Мне нужен билет", tg: "Ман чиптае мехоҳам" },
+  { category: "Travel", en: "One-way ticket", ru: "Билет в одну сторону", tg: "Чипта ба як тараф" },
+  { category: "Travel", en: "Return ticket", ru: "Билет туда и обратно", tg: "Чипта рафту баргашт" },
+  { category: "Travel", en: "Where is the hotel?", ru: "Где отель?", tg: "Меҳмонхона куҷост?" },
+  { category: "Travel", en: "I have a reservation", ru: "У меня есть бронь", tg: "Ман ҷой банд кардаам" },
+  { category: "Travel", en: "I am lost", ru: "Я заблудился", tg: "Ман гум шудам" },
+  { category: "Travel", en: "Turn left", ru: "Повернуть налево", tg: "Ба чап гардед" },
+  { category: "Travel", en: "Turn right", ru: "Повернуть направо", tg: "Ба рост гардед" },
+  { category: "Travel", en: "Straight ahead", ru: "Прямо", tg: "Рост пеш равед" },
+  { category: "Travel", en: "How far is it?", ru: "Как далеко?", tg: "Чӣ қадар дур аст?" },
+  { category: "Travel", en: "Is this seat taken?", ru: "Это место занято?", tg: "Ин ҷой банд аст?" },
+  { category: "Travel", en: "I need a taxi", ru: "Мне нужно такси", tg: "Ман такси лозим дорам" },
+  { category: "Travel", en: "Stop here, please", ru: "Остановитесь здесь, пожалуйста", tg: "Лутфан инҷо истед" },
+  { category: "Travel", en: "Passport", ru: "Паспорт", tg: "Шиноснома" },
+  { category: "Travel", en: "Customs", ru: "Таможня", tg: "Гумрук" },
+  { category: "Travel", en: "Baggage", ru: "Багаж", tg: "Бор" },
+
+  // ── FOOD (20) ───────────────────────────────
+  { category: "Food", en: "I am hungry", ru: "Я голоден", tg: "Ман гурусна ҳастам" },
+  { category: "Food", en: "I am thirsty", ru: "Я хочу пить", tg: "Ман ташна ҳастам" },
+  { category: "Food", en: "Water, please", ru: "Воду, пожалуйста", tg: "Об лутфан" },
+  { category: "Food", en: "The menu, please", ru: "Меню, пожалуйста", tg: "Менюро лутфан" },
+  { category: "Food", en: "What do you recommend?", ru: "Что вы рекомендуете?", tg: "Шумо чиро тавсия медиҳед?" },
+  { category: "Food", en: "Delicious!", ru: "Вкусно!", tg: "Хуштаъм аст!" },
+  { category: "Food", en: "The bill, please", ru: "Счёт, пожалуйста", tg: "Ҳисоб лутфан" },
+  { category: "Food", en: "Bread", ru: "Хлеб", tg: "Нон" },
+  { category: "Food", en: "Tea", ru: "Чай", tg: "Чой" },
+  { category: "Food", en: "Coffee", ru: "Кофе", tg: "Қаҳва" },
+  { category: "Food", en: "Rice", ru: "Рис", tg: "Биринҷ" },
+  { category: "Food", en: "Meat", ru: "Мясо", tg: "Гӯшт" },
+  { category: "Food", en: "Vegetables", ru: "Овощи", tg: "Сабзавот" },
+  { category: "Food", en: "Fruit", ru: "Фрукты", tg: "Мева" },
+  { category: "Food", en: "I am vegetarian", ru: "Я вегетарианец", tg: "Ман гӯшт намехӯрам" },
+  { category: "Food", en: "I am allergic to nuts", ru: "У меня аллергия на орехи", tg: "Ман ба чормағз ҳассосият дорам" },
+  { category: "Food", en: "No sugar, please", ru: "Без сахара, пожалуйста", tg: "Бе қанд, лутфан" },
+  { category: "Food", en: "A table for two", ru: "Столик на двоих", tg: "Мизе барои ду нафар" },
+  { category: "Food", en: "It is too spicy", ru: "Это слишком острое", tg: "Ин хеле тунд аст" },
+  { category: "Food", en: "Breakfast", ru: "Завтрак", tg: "Наҳорӣ" },
+
+  // ── EVERYDAY (20) ───────────────────────────
+  { category: "Everyday", en: "What is your name?", ru: "Как вас зовут?", tg: "Номи шумо чист?" },
+  { category: "Everyday", en: "My name is…", ru: "Меня зовут…", tg: "Номи ман…" },
+  { category: "Everyday", en: "Where are you from?", ru: "Откуда вы?", tg: "Шумо аз куҷо ҳастед?" },
+  { category: "Everyday", en: "I am from Tajikistan", ru: "Я из Таджикистана", tg: "Ман аз Тоҷикистон ҳастам" },
+  { category: "Everyday", en: "How old are you?", ru: "Сколько вам лет?", tg: "Шумо чанд сола ҳастед?" },
+  { category: "Everyday", en: "I am 25 years old", ru: "Мне 25 лет", tg: "Ман 25 сола ҳастам" },
+  { category: "Everyday", en: "What is your job?", ru: "Кем вы работаете?", tg: "Кори шумо чист?" },
+  { category: "Everyday", en: "I am a student", ru: "Я студент", tg: "Ман донишҷӯ ҳастам" },
+  { category: "Everyday", en: "What is your phone number?", ru: "Какой у вас номер телефона?", tg: "Рақами телефони шумо чист?" },
+  { category: "Everyday", en: "Where do you live?", ru: "Где вы живёте?", tg: "Шумо куҷо зиндагӣ мекунед?" },
+  { category: "Everyday", en: "Open", ru: "Открыто", tg: "Кушода" },
+  { category: "Everyday", en: "Closed", ru: "Закрыто", tg: "Пӯшида" },
+  { category: "Everyday", en: "Entrance", ru: "Вход", tg: "Вуруд" },
+  { category: "Everyday", en: "Exit", ru: "Выход", tg: "Баромад" },
+  { category: "Everyday", en: "Toilet / Bathroom", ru: "Туалет", tg: "Ҳоҷатхона" },
+  { category: "Everyday", en: "Bank", ru: "Банк", tg: "Бонк" },
+  { category: "Everyday", en: "Post office", ru: "Почта", tg: "Почта" },
+  { category: "Everyday", en: "Hospital", ru: "Больница", tg: "Беморхона" },
+  { category: "Everyday", en: "Police station", ru: "Полицейский участок", tg: "Шӯъбаи милиса" },
+  { category: "Everyday", en: "Market / Bazaar", ru: "Рынок / Базар", tg: "Бозор" },
+
+  // ── FAMILY (10) ─────────────────────────────
+  { category: "Family", en: "Family", ru: "Семья", tg: "Оила" },
+  { category: "Family", en: "Mother", ru: "Мать", tg: "Модар" },
+  { category: "Family", en: "Father", ru: "Отец", tg: "Падар" },
+  { category: "Family", en: "Brother", ru: "Брат", tg: "Бародар" },
+  { category: "Family", en: "Sister", ru: "Сестра", tg: "Хоҳар" },
+  { category: "Family", en: "Son", ru: "Сын", tg: "Писар" },
+  { category: "Family", en: "Daughter", ru: "Дочь", tg: "Духтар" },
+  { category: "Family", en: "Husband", ru: "Муж", tg: "Шавҳар" },
+  { category: "Family", en: "Wife", ru: "Жена", tg: "Зан" },
+  { category: "Family", en: "Friend", ru: "Друг", tg: "Дӯст" },
+
+  // ── SHOPPING (15) ───────────────────────────
+  { category: "Shopping", en: "How much does this cost?", ru: "Сколько это стоит?", tg: "Ин чанд пул?" },
+  { category: "Shopping", en: "That is too expensive", ru: "Это слишком дорого", tg: "Ин хеле гарон аст" },
+  { category: "Shopping", en: "Can you lower the price?", ru: "Можете снизить цену?", tg: "Нархро паст карда метавонед?" },
+  { category: "Shopping", en: "I will take it", ru: "Я возьму это", tg: "Ман инро мегирам" },
+  { category: "Shopping", en: "I am just looking", ru: "Я просто смотрю", tg: "Ман фақат нигоҳ мекунам" },
+  { category: "Shopping", en: "Do you have this in another size?", ru: "Есть ли другой размер?", tg: "Андозаи дигар дорад?" },
+  { category: "Shopping", en: "Do you accept credit cards?", ru: "Вы принимаете карты?", tg: "Корти бонкӣ қабул мекунед?" },
+  { category: "Shopping", en: "Where is the cashier?", ru: "Где касса?", tg: "Касса куҷост?" },
+  { category: "Shopping", en: "A receipt, please", ru: "Чек, пожалуйста", tg: "Чек лутфан" },
+  { category: "Shopping", en: "Cheap", ru: "Дешёвый", tg: "Арзон" },
+  { category: "Shopping", en: "Expensive", ru: "Дорогой", tg: "Гарон" },
+  { category: "Shopping", en: "Small", ru: "Маленький", tg: "Хурд" },
+  { category: "Shopping", en: "Large / Big", ru: "Большой", tg: "Калон" },
+  { category: "Shopping", en: "New", ru: "Новый", tg: "Нав" },
+  { category: "Shopping", en: "Old", ru: "Старый", tg: "Куҳна" },
+
+  // ── EMERGENCY (15) ──────────────────────────
+  { category: "Emergency", en: "Help!", ru: "Помогите!", tg: "Кӯмак кунед!" },
+  { category: "Emergency", en: "Call the police!", ru: "Вызовите полицию!", tg: "Милисаро занг занед!" },
+  { category: "Emergency", en: "Call an ambulance!", ru: "Вызовите скорую!", tg: "Ёрии таъҷилиро занг занед!" },
+  { category: "Emergency", en: "I need a doctor", ru: "Мне нужен врач", tg: "Ман духтур лозим дорам" },
+  { category: "Emergency", en: "There is a fire!", ru: "Пожар!", tg: "Оташсӯзӣ!" },
+  { category: "Emergency", en: "I have been robbed", ru: "Меня ограбили", tg: "Маро дуздиданд" },
+  { category: "Emergency", en: "I am sick", ru: "Я болен", tg: "Ман бемор ҳастам" },
+  { category: "Emergency", en: "I am injured", ru: "Я ранен", tg: "Ман ярадор шудам" },
+  { category: "Emergency", en: "I have a fever", ru: "У меня температура", tg: "Ман таб дорам" },
+  { category: "Emergency", en: "I have a headache", ru: "У меня болит голова", tg: "Сари ман дард мекунад" },
+  { category: "Emergency", en: "I am allergic to penicillin", ru: "У меня аллергия на пенициллин", tg: "Ман ба пенитсиллин ҳассосият дорам" },
+  { category: "Emergency", en: "I need my medication", ru: "Мне нужно лекарство", tg: "Ман доруям лозим аст" },
+  { category: "Emergency", en: "Where is the nearest hospital?", ru: "Где ближайшая больница?", tg: "Наздиктарин беморхона куҷост?" },
+  { category: "Emergency", en: "I lost my passport", ru: "Я потерял паспорт", tg: "Ман шиноснομаамро гум кардам" },
+  { category: "Emergency", en: "I need to call my embassy", ru: "Мне нужно позвонить в посольство", tg: "Ман бояд ба сафоратхона занг занам" },
+];
+
+// ─────────────────────────────────────────────
+//  STATE
+// ─────────────────────────────────────────────
+let activeCategory = "All";
+let searchQuery = "";
+
+const allCategories = ["All", ...new Set(phrases.map(p => p.category))];
+
+// ─────────────────────────────────────────────
+//  RENDER CATEGORIES
+// ─────────────────────────────────────────────
+function renderCategories() {
+  const container = document.getElementById("categories");
+  container.innerHTML = "";
+  allCategories.forEach(cat => {
+    const btn = document.createElement("button");
+    btn.className = "cat-btn" + (cat === activeCategory ? " active" : "");
+    btn.textContent = cat;
+    btn.addEventListener("click", () => {
+      activeCategory = cat;
+      render();
+    });
+    container.appendChild(btn);
+  });
+}
+
+// ─────────────────────────────────────────────
+//  FILTER
+// ─────────────────────────────────────────────
+function getFiltered() {
+  const q = searchQuery.trim().toLowerCase();
+  return phrases.filter(p => {
+    const matchCat = activeCategory === "All" || p.category === activeCategory;
+    const matchSearch = !q ||
+      p.en.toLowerCase().includes(q) ||
+      p.ru.toLowerCase().includes(q) ||
+      p.tg.toLowerCase().includes(q);
+    return matchCat && matchSearch;
+  });
+}
+
+// ─────────────────────────────────────────────
+//  HIGHLIGHT search term
+// ─────────────────────────────────────────────
+function highlight(text) {
+  if (!searchQuery.trim()) return text;
+  const q = searchQuery.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const regex = new RegExp(`(${q})`, 'gi');
+  return text.replace(regex, '<mark style="background:rgba(201,168,76,0.3);color:var(--gold);border-radius:2px;padding:0 2px;">$1</mark>');
+}
+
+// ─────────────────────────────────────────────
+//  RENDER GRID
+// ─────────────────────────────────────────────
+function render() {
+  renderCategories();
+
+  const filtered = getFiltered();
+  const grid = document.getElementById("grid");
+  const stats = document.getElementById("stats");
+
+  stats.textContent = `${filtered.length} of ${phrases.length} phrases`;
+
+  grid.innerHTML = "";
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `
+      <div class="empty">
+        <div class="empty-icon">◈</div>
+        <p>No phrases found for "${searchQuery}"</p>
+      </div>`;
+    return;
+  }
+
+  filtered.forEach((phrase, i) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.style.animationDelay = `${Math.min(i * 20, 300)}ms`;
+    card.innerHTML = `
+      <div class="card-category">${phrase.category}</div>
+      <div class="phrase-row">
+        <span class="lang-label en">EN</span>
+        <span class="phrase-text">${highlight(phrase.en)}</span>
+      </div>
+      <div class="phrase-row">
+        <span class="lang-label ru">RU</span>
+        <span class="phrase-text ru">${highlight(phrase.ru)}</span>
+      </div>
+      <div class="phrase-row">
+        <span class="lang-label tg">TG</span>
+        <span class="phrase-text tg">${highlight(phrase.tg)}</span>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// ─────────────────────────────────────────────
+//  EVENT: Search
+// ─────────────────────────────────────────────
+document.getElementById("search").addEventListener("input", (e) => {
+  searchQuery = e.target.value;
+  render();
+});
+
+// ─────────────────────────────────────────────
+//  INIT
+// ─────────────────────────────────────────────
+render();
+</script>
+</body>
+</html>
