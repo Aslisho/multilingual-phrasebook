@@ -2,8 +2,7 @@
 
 A clean, fast, open-source phrasebook for **English**, **Russian**, and **Tajik** — built with pure HTML, CSS, and JavaScript. No frameworks, no dependencies, no installs. Just open and use.
 
-🌐 **[Live Demo →](https://your-username.github.io/multilingual-phrasebook)**  
-*(Replace `your-username` with your GitHub username after deploying)*
+🌐 **[Live Demo →](https://aslisho.github.io/multilingual-phrasebook)**
 
 ---
 
@@ -42,7 +41,7 @@ Download `index.html` and open it in any browser. That's it.
 
 ### Option 2 — Clone the repo
 ```bash
-git clone https://github.com/your-username/multilingual-phrasebook.git
+git clone https://github.com/Aslisho/multilingual-phrasebook.git
 cd multilingual-phrasebook
 open index.html
 ```
