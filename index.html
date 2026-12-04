@@ -1,318 +1,171 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Phrasebook — EN · RU · TG</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <style>
-    :root {
-      --bg: #0f0e0c;
-      --surface: #1a1814;
-      --card: #211f1b;
-      --border: #2e2b24;
-      --gold: #c9a84c;
-      --gold-dim: #8a6e2f;
-      --rust: #b85c38;
-      --teal: #3a8a7e;
-      --text: #e8e0d0;
-      --text-dim: #8a8070;
-      --text-muted: #4a4540;
-      --en: #c9a84c;
-      --ru: #b85c38;
-      --tg: #3a8a7e;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phrasebook · English, Russian, Tajik</title>
+<meta name="description" content="150 everyday phrases in English, Russian and Tajik. Search in any language, listen, save and practise with flashcards.">
+<meta name="theme-color" content="#0e0d12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230e0d12'/%3E%3Crect x='4' y='4' width='16' height='16' fill='none' stroke='%23f0a35e' stroke-width='2'/%3E%3Crect x='8' y='8' width='8' height='8' fill='%23f0a35e' transform='rotate(45 12 12)'/%3E%3C/svg%3E">
+<style>
+/* Same visual language as the portfolio: dark ink, warm paper text, lamp-light amber. */
+:root{
+  --ink:#0e0d12;--ink2:#17151d;--ink3:#211e28;--paper:#efeae1;--dim:rgba(239,234,225,.66);--faint:rgba(239,234,225,.38);
+  --line:rgba(239,234,225,.12);--line2:rgba(239,234,225,.22);--amber:#f0a35e;--amber2:#d9822b;--ruby:#e0505e;--blue:#7ea1ff;--green:#5fd68a;
+  --display:'Montserrat','Arial Black',system-ui,sans-serif;
+  --body:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,'Roboto Mono',monospace;color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--paper)}
+body{font-family:var(--body);-webkit-font-smoothing:antialiased;min-height:100vh;
+  background:radial-gradient(900px 420px at 80% -8%,rgba(240,163,94,.16),transparent 60%),var(--ink)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left)) 0 max(18px,env(safe-area-inset-right))}
+.eyebrow{font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+.bar{position:sticky;top:0;z-index:10;background:rgba(14,13,18,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:58px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font:800 15px var(--display)}
+.brand svg{width:22px;height:22px}
+.brand small{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-left:4px}
+.lang{display:flex;border:1px solid var(--line2);border-radius:999px;padding:2px}
+.lang button{font:600 11px var(--mono);letter-spacing:.08em;background:none;border:0;border-radius:999px;padding:6px 10px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'IBM Plex Sans', sans-serif;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
+.hero{padding:clamp(36px,7vw,72px) 0 clamp(20px,4vw,32px);display:grid;gap:16px}
+.hero .eyebrow{color:var(--amber)}
+h1{font:800 clamp(44px,10vw,108px)/.9 var(--display);letter-spacing:-.04em;text-transform:uppercase;margin:0}
+h1 span{color:var(--amber)}
+.lead{font-size:clamp(16px,2.2vw,19px);line-height:1.5;color:var(--dim);max-width:52ch;margin:0}
+.langs{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font:600 12px var(--mono);letter-spacing:.06em;border-radius:999px;padding:5px 11px;border:1px solid}
+.tag.en{color:var(--blue);border-color:rgba(126,161,255,.4)}.tag.ru{color:var(--ruby);border-color:rgba(224,80,94,.4)}.tag.tg{color:var(--amber);border-color:rgba(240,163,94,.45)}
 
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image:
-        repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(201,168,76,0.015) 40px, rgba(201,168,76,0.015) 41px),
-        repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(201,168,76,0.015) 40px, rgba(201,168,76,0.015) 41px);
-      pointer-events: none;
-      z-index: 0;
-    }
+/* controls */
+.tools{position:sticky;top:58px;z-index:5;background:linear-gradient(var(--ink) 80%,transparent);padding:10px 0 14px}
+.srow{display:flex;gap:10px}
+.search{flex:1;position:relative}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--faint)}
+.search input{width:100%;background:var(--ink2);border:1.5px solid var(--line2);border-radius:14px;padding:14px 44px 14px 44px;font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s}
+.search input:focus{border-color:var(--amber);box-shadow:0 0 0 4px rgba(240,163,94,.18)}
+.search kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:500 11px var(--mono);color:var(--faint);border:1px solid var(--line2);border-radius:6px;padding:2px 7px}
+.practice{display:inline-flex;align-items:center;gap:8px;background:var(--amber);color:var(--ink);border:0;border-radius:14px;padding:0 18px;font:800 14px var(--body);cursor:pointer;white-space:nowrap;transition:transform .15s}
+.practice:active{transform:scale(.97)}
+.practice svg{width:18px;height:18px}
+.cats{display:flex;gap:6px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;border:1px solid var(--line2);background:none;border-radius:999px;padding:7px 13px;font:600 13px var(--body);color:var(--dim);cursor:pointer;transition:all .2s}
+.cat b{font:500 11px var(--mono);color:var(--faint);margin-left:5px}
+.cat:hover{color:var(--paper);border-color:var(--paper)}
+.cat.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}.cat.on b{color:rgba(14,13,18,.55)}
+.meta{display:flex;justify-content:space-between;align-items:center;font:500 11.5px var(--mono);color:var(--faint);padding:6px 0 14px}
 
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 24px;
-      position: relative;
-      z-index: 1;
-    }
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;padding-bottom:48px}
+.card{background:var(--ink2);border:1px solid var(--line);border-radius:18px;padding:16px 16px 12px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .2s;animation:in .35s ease both}
+.card:hover{border-color:var(--line2);transform:translateY(-2px)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.chead{display:flex;justify-content:space-between;align-items:center}
+.chead .eyebrow{font-size:10px;color:var(--faint)}
+.chead>span:last-child{display:flex;gap:2px}
+.line{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:start}
+.lc{font:600 10px var(--mono);letter-spacing:.06em;padding-top:4px}
+.lc.en{color:var(--blue)}.lc.ru{color:var(--ruby)}.lc.tg{color:var(--amber)}
+.tx{font-size:15.5px;line-height:1.4}
+.tx.tg{font-weight:700;font-size:17px}
+mark{background:rgba(240,163,94,.3);color:inherit;border-radius:3px;padding:0 1px}
+.ic{width:30px;height:30px;border-radius:9px;border:0;background:none;color:var(--faint);display:grid;place-items:center;cursor:pointer;transition:color .2s,background .2s}
+.ic:hover{color:var(--paper);background:var(--ink3)}
+.ic svg{width:16px;height:16px}
+.ic.saved{color:var(--amber)}
+.ic.saved svg{fill:currentColor}
+.ic.playing{color:var(--amber)}
+.empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--dim)}
+.empty b{display:block;font:800 22px var(--display);color:var(--paper);margin-bottom:8px}
 
-    header {
-      padding: 56px 0 40px;
-      border-bottom: 1px solid var(--border);
-      position: relative;
-    }
+/* practice */
+.dlg{position:fixed;inset:0;z-index:30;display:none;place-items:center;background:rgba(6,5,8,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:18px}
+.dlg.on{display:grid}
+.panel{width:min(560px,100%);background:var(--ink2);border:1px solid var(--line2);border-radius:22px;padding:clamp(18px,4vw,28px);box-shadow:0 40px 80px -30px #000}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.phead select{background:var(--ink3);border:1px solid var(--line2);border-radius:10px;padding:8px 10px}
+.prog{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:18px}
+.prog i{display:block;height:100%;background:var(--amber);width:0;transition:width .35s ease}
+.flash{min-height:220px;border-radius:18px;background:var(--ink);border:1px solid var(--line);display:grid;place-items:center;text-align:center;padding:24px;cursor:pointer;position:relative;overflow:hidden}
+.flash::before,.flash::after{content:"";position:absolute;border:2px solid rgba(240,163,94,.1);pointer-events:none}
+.flash::before{width:180px;height:180px;right:-60px;bottom:-60px}
+.flash::after{width:110px;height:110px;right:-25px;bottom:-25px;transform:rotate(45deg)}
+.q{font:800 clamp(24px,5.5vw,34px)/1.15 var(--display);letter-spacing:-.02em}
+.a{margin-top:16px;font-size:20px;font-weight:700;color:var(--amber);opacity:0;transform:translateY(6px);transition:.3s}
+.flash.open .a{opacity:1;transform:none}
+.hint{font:500 11px var(--mono);color:var(--faint);margin-top:16px;letter-spacing:.08em}
+.flash.open .hint{display:none}
+.pbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.pbtns button{border-radius:14px;padding:14px;font:800 15px var(--body);cursor:pointer;border:1.5px solid var(--line2);background:none}
+.pbtns .ok{background:var(--amber);color:var(--ink);border-color:var(--amber)}
+.pbtns button:disabled{opacity:.35;cursor:default}
+.done{text-align:center;padding:20px 0}
+.done b{display:block;font:800 44px var(--display);color:var(--amber)}
+.close{background:none;border:0;color:var(--dim);cursor:pointer;font:600 13px var(--body)}
 
-    .header-tag {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.2em;
-      color: var(--gold-dim);
-      text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-
-    h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(36px, 6vw, 64px);
-      font-weight: 700;
-      line-height: 1;
-      color: var(--text);
-      letter-spacing: -0.02em;
-    }
-
-    h1 .accent { color: var(--gold); }
-
-    .lang-badges {
-      display: flex;
-      gap: 10px;
-      margin-top: 20px;
-      flex-wrap: wrap;
-    }
-
-    .lang-badge {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 2px;
-      letter-spacing: 0.1em;
-      font-weight: 500;
-    }
-
-    .badge-en { background: rgba(201,168,76,0.12); color: var(--en); border: 1px solid rgba(201,168,76,0.25); }
-    .badge-ru { background: rgba(184,92,56,0.12); color: var(--ru); border: 1px solid rgba(184,92,56,0.25); }
-    .badge-tg { background: rgba(58,138,126,0.12); color: var(--tg); border: 1px solid rgba(58,138,126,0.25); }
-
-    .ornament {
-      position: absolute;
-      right: 0;
-      top: 50%;
-      transform: translateY(-50%);
-      opacity: 0.08;
-      width: 120px;
-      height: 120px;
-    }
-
-    .search-section { padding: 32px 0 24px; }
-
-    .search-wrap { position: relative; }
-
-    .search-icon {
-      position: absolute;
-      left: 18px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      font-size: 16px;
-      pointer-events: none;
-    }
-
-    #search {
-      width: 100%;
-      padding: 16px 18px 16px 48px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      color: var(--text);
-      font-family: 'IBM Plex Sans', sans-serif;
-      font-size: 16px;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    #search:focus { border-color: var(--gold-dim); }
-    #search::placeholder { color: var(--text-muted); }
-
-    .categories {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 16px;
-    }
-
-    .cat-btn {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      padding: 7px 14px;
-      border-radius: 2px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text-dim);
-      cursor: pointer;
-      transition: all 0.15s;
-      text-transform: uppercase;
-    }
-
-    .cat-btn:hover { border-color: var(--gold-dim); color: var(--gold); }
-    .cat-btn.active {
-      background: var(--gold);
-      color: var(--bg);
-      border-color: var(--gold);
-      font-weight: 500;
-    }
-
-    .stats-bar {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      color: var(--text-muted);
-      padding: 0 0 20px;
-      letter-spacing: 0.05em;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 16px;
-      padding-bottom: 60px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      overflow: hidden;
-      transition: transform 0.15s, border-color 0.15s;
-      animation: fadeIn 0.3s ease both;
-    }
-
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: #3a3530;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .card-category {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 9px;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      padding: 10px 16px 0;
-      color: var(--text-muted);
-    }
-
-    .phrase-row {
-      padding: 10px 16px;
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-    }
-
-    .phrase-row + .phrase-row { border-top: 1px solid var(--border); }
-
-    .lang-label {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 9px;
-      letter-spacing: 0.1em;
-      font-weight: 500;
-      min-width: 26px;
-      padding-top: 2px;
-      text-transform: uppercase;
-    }
-
-    .lang-label.en { color: var(--en); }
-    .lang-label.ru { color: var(--ru); }
-    .lang-label.tg { color: var(--tg); }
-
-    .phrase-text { font-size: 14px; line-height: 1.5; color: var(--text); }
-    .phrase-text.ru { font-size: 13.5px; }
-    .phrase-text.tg { font-size: 13.5px; }
-
-    .empty {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 80px 0;
-      color: var(--text-muted);
-    }
-
-    .empty-icon { font-size: 40px; margin-bottom: 16px; opacity: 0.4; }
-    .empty p { font-family: 'IBM Plex Mono', monospace; font-size: 13px; }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 24px 0;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      color: var(--text-muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: relative;
-      z-index: 1;
-    }
-
-    @media (max-width: 600px) {
-      .ornament { display: none; }
-      .grid { grid-template-columns: 1fr; }
-      footer { flex-direction: column; gap: 8px; text-align: center; }
-    }
-  </style>
+footer{border-top:1px solid var(--line);padding:22px 0 calc(28px + env(safe-area-inset-bottom));font:500 11px var(--mono);letter-spacing:.08em;color:var(--faint)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+footer a{color:var(--paper)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--paper);color:var(--ink);padding:10px 16px;border-radius:999px;font:700 13px var(--body);transition:.3s;pointer-events:none;z-index:40}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:560px){.practice span{display:none}.practice{padding:0 15px}.search kbd{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
+<div class="bar"><div class="wrap">
+  <a class="brand" href="https://github.com/Aslisho"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" fill="none" stroke="#fff" stroke-width="2"/><rect x="6.3" y="6.3" width="11.4" height="11.4" fill="none" stroke="#f0a35e" stroke-width="2" transform="rotate(45 12 12)"/><rect x="9" y="9" width="6" height="6" fill="#fff"/></svg>Aslisho<small data-t="app"></small></a>
+  <div class="lang" role="group" aria-label="Language"><button data-lang="tg">TJ</button><button data-lang="ru">RU</button><button data-lang="en">EN</button></div>
+</div></div>
 
-<div class="container">
-  <header>
-    <div class="header-tag">Open Source Phrasebook · v1.0</div>
-    <h1>Phrase<span class="accent">book</span></h1>
-    <div class="lang-badges">
-      <span class="lang-badge badge-en">English</span>
-      <span class="lang-badge badge-ru">Русский</span>
-      <span class="lang-badge badge-tg">Тоҷикӣ</span>
-    </div>
-    <svg class="ornament" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <polygon points="50,5 95,27.5 95,72.5 50,95 5,72.5 5,27.5" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
-      <polygon points="50,18 82,34 82,66 50,82 18,66 18,34" stroke="#c9a84c" stroke-width="1" fill="none"/>
-      <circle cx="50" cy="50" r="15" stroke="#c9a84c" stroke-width="1" fill="none"/>
-      <line x1="50" y1="5" x2="50" y2="18" stroke="#c9a84c" stroke-width="1"/>
-      <line x1="50" y1="82" x2="50" y2="95" stroke="#c9a84c" stroke-width="1"/>
-      <line x1="5" y1="27.5" x2="18" y2="34" stroke="#c9a84c" stroke-width="1"/>
-      <line x1="82" y1="34" x2="95" y2="27.5" stroke="#c9a84c" stroke-width="1"/>
-      <line x1="5" y1="72.5" x2="18" y2="66" stroke="#c9a84c" stroke-width="1"/>
-      <line x1="82" y1="66" x2="95" y2="72.5" stroke="#c9a84c" stroke-width="1"/>
-    </svg>
-  </header>
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow" data-t="eye"></span>
+    <h1 data-t-html="title"></h1>
+    <p class="lead" data-t="lead"></p>
+    <div class="langs"><span class="tag en">English</span><span class="tag ru">Русский</span><span class="tag tg">Тоҷикӣ</span></div>
+  </section>
 
-  <div class="search-section">
-    <div class="search-wrap">
-      <span class="search-icon">⌕</span>
-      <input type="text" id="search" placeholder="Search in any language…" autocomplete="off" spellcheck="false"/>
+  <div class="tools">
+    <div class="srow">
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" autocomplete="off" spellcheck="false" data-t-ph="search" data-t-aria="search"><kbd>/</kbd></label>
+      <button class="practice" id="practice" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg><span data-t="practice"></span></button>
     </div>
-    <div class="categories" id="categories"></div>
+    <div class="cats" id="cats" role="tablist"></div>
   </div>
-
-  <div class="stats-bar" id="stats"></div>
+  <div class="meta"><span id="count" aria-live="polite"></span><span data-t="tip"></span></div>
   <div class="grid" id="grid"></div>
+</main>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="pt">
+  <div class="panel">
+    <div class="phead"><b class="eyebrow" id="pt" style="color:var(--amber)"></b>
+      <select id="dir" data-t-aria="direction"><option value="en-tg">EN → TJ</option><option value="ru-tg">RU → TJ</option><option value="tg-en">TJ → EN</option><option value="tg-ru">TJ → RU</option></select>
+      <button class="close" id="close" type="button" data-t="close"></button></div>
+    <div class="prog"><i id="bar"></i></div>
+    <div id="pbody"></div>
+  </div>
 </div>
 
-<div class="container">
-  <footer>
-    <span>Built with HTML · CSS · JS</span>
-    <span>EN · RU · TG · Open Source</span>
-  </footer>
-</div>
+<footer><div class="wrap"><span data-t="foot"></span><a href="https://github.com/Aslisho/multilingual-phrasebook" data-t="code"></a></div></footer>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
+(() => {
+'use strict';
 // ─────────────────────────────────────────────
-//  PHRASE DATA  (150+ phrases)
+//  PHRASE DATA
 //  To add: { category: "Name", en: "...", ru: "...", tg: "..." }
 // ─────────────────────────────────────────────
 const phrases = [
@@ -484,119 +337,151 @@ const phrases = [
   { category: "Emergency", en: "I am allergic to penicillin", ru: "У меня аллергия на пенициллин", tg: "Ман ба пенитсиллин ҳассосият дорам" },
   { category: "Emergency", en: "I need my medication", ru: "Мне нужно лекарство", tg: "Ман доруям лозим аст" },
   { category: "Emergency", en: "Where is the nearest hospital?", ru: "Где ближайшая больница?", tg: "Наздиктарин беморхона куҷост?" },
-  { category: "Emergency", en: "I lost my passport", ru: "Я потерял паспорт", tg: "Ман шиноснομаамро гум кардам" },
+  { category: "Emergency", en: "I lost my passport", ru: "Я потерял паспорт", tg: "Ман шиносномаамро гум кардам" },
   { category: "Emergency", en: "I need to call my embassy", ru: "Мне нужно позвонить в посольство", tg: "Ман бояд ба сафоратхона занг занам" },
 ];
 
-// ─────────────────────────────────────────────
-//  STATE
-// ─────────────────────────────────────────────
-let activeCategory = "All";
-let searchQuery = "";
+const $ = id => document.getElementById(id);
+const T = {
+  en:{app:'Phrasebook',eye:'English · Russian · Tajik',title:'Phrase<span>book</span>',lead:'150 everyday phrases in three languages. Search in any of them, listen, save the ones you need and practise with flashcards.',
+    search:'Search in any language…',practice:'Practise',tip:'Press / to search',of:'of',phrases:'phrases',all:'All',saved:'Saved',
+    copy:'Copy',listen:'Listen',save:'Save',copied:'Copied',nothing:'Nothing found',tryOther:'Try another word, or another language.',noSaved:'Tap ☆ on a phrase to keep it here.',
+    session:'Practice',direction:'Direction',close:'Close',reveal:'Tap to show the answer',again:'Again',know:'I know it',doneT:'Round complete',doneP:'you knew',restart:'Practise again',
+    foot:'Built by Aslisho · HTML · CSS · JavaScript',code:'Source code'},
+  ru:{app:'Разговорник',eye:'Английский · Русский · Таджикский',title:'Разговор<span>ник</span>',lead:'150 повседневных фраз на трёх языках. Ищите на любом из них, слушайте, сохраняйте нужные и учите с карточками.',
+    search:'Поиск на любом языке…',practice:'Учить',tip:'Нажмите / для поиска',of:'из',phrases:'фраз',all:'Все',saved:'Сохранённые',
+    copy:'Копировать',listen:'Слушать',save:'Сохранить',copied:'Скопировано',nothing:'Ничего не найдено',tryOther:'Попробуйте другое слово или другой язык.',noSaved:'Нажмите ☆ у фразы, чтобы сохранить её здесь.',
+    session:'Тренировка',direction:'Направление',close:'Закрыть',reveal:'Нажмите, чтобы увидеть ответ',again:'Ещё раз',know:'Знаю',doneT:'Раунд окончен',doneP:'вы знали',restart:'Ещё раунд',
+    foot:'Сделал Aslisho · HTML · CSS · JavaScript',code:'Исходный код'},
+  tg:{app:'Луғати ибораҳо',eye:'Англисӣ · Русӣ · Тоҷикӣ',title:'Луғати <span>ибораҳо</span>',lead:'150 ибораи ҳаррӯза бо се забон. Бо ҳар кадоме ҷустуҷӯ кунед, гӯш кунед, лозимиҳоро захира кунед ва бо кортҳо машқ намоед.',
+    search:'Бо ҳар забон ҷустуҷӯ кунед…',practice:'Машқ',tip:'Барои ҷустуҷӯ / -ро пахш кунед',of:'аз',phrases:'ибора',all:'Ҳама',saved:'Захирашуда',
+    copy:'Нусха',listen:'Гӯш кардан',save:'Захира',copied:'Нусха шуд',nothing:'Ҳеҷ чиз ёфт нашуд',tryOther:'Калимаи дигар ё забони дигарро санҷед.',noSaved:'Барои захира кардан дар ибора ☆-ро пахш кунед.',
+    session:'Машқ',direction:'Самт',close:'Пӯшидан',reveal:'Барои дидани ҷавоб пахш кунед',again:'Боз',know:'Медонам',doneT:'Давр тамом шуд',doneP:'шумо медонистед',restart:'Боз машқ',
+    foot:'Сохтаи Aslisho · HTML · CSS · JavaScript',code:'Коди манбаъ'}
+};
+const CAT = {
+  Greetings:{ru:'Приветствия',tg:'Саломдиҳӣ'},Basics:{ru:'Основы',tg:'Асосҳо'},Numbers:{ru:'Числа',tg:'Рақамҳо'},Time:{ru:'Время',tg:'Вақт'},
+  Travel:{ru:'Поездки',tg:'Сафар'},Food:{ru:'Еда',tg:'Хӯрок'},Everyday:{ru:'Повседневное',tg:'Ҳаррӯза'},Family:{ru:'Семья',tg:'Оила'},
+  Shopping:{ru:'Покупки',tg:'Харид'},Emergency:{ru:'Экстренное',tg:'Ҳолати фавқулода'}
+};
+const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+phrases.forEach((p,i)=>p.id=i);
+const nav = (navigator.language||'').toLowerCase();
+let L = store.get('pb.lang') || (nav.startsWith('ru')?'ru':nav.startsWith('tg')?'tg':'en');
+let cat = 'All', query = '', saved = new Set(store.get('pb.saved')||[]);
+const t = k => T[L][k], catName = c => c==='All'?t('all'):c==='Saved'?t('saved'):(L==='en'?c:CAT[c]?.[L]||c);
 
-const allCategories = ["All", ...new Set(phrases.map(p => p.category))];
+/* search ignores case and Tajik letter variants, so "чой" finds "чой" and "хуш" finds "хуш"/"ҳуш" */
+const FOLD = {'ҳ':'х','ӣ':'и','ӯ':'у','қ':'к','ғ':'г','ҷ':'ч','ё':'е','й':'и'};
+const fold = s => s.toLowerCase().replace(/[ҳӣӯқғҷёй]/g,c=>FOLD[c]);
+const esc = s => s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function mark(text){
+  const q = fold(query.trim()); if (!q) return esc(text);
+  const f = fold(text), i = f.indexOf(q); if (i<0) return esc(text);
+  return esc(text.slice(0,i))+'<mark>'+esc(text.slice(i,i+q.length))+'</mark>'+esc(text.slice(i+q.length));
+}
+function filtered(){
+  const q = fold(query.trim());
+  return phrases.filter(p => (cat==='All' || (cat==='Saved' ? saved.has(p.id) : p.category===cat)) && (!q || [p.en,p.ru,p.tg].some(x=>fold(x).includes(q))));
+}
 
-// ─────────────────────────────────────────────
-//  RENDER CATEGORIES
-// ─────────────────────────────────────────────
-function renderCategories() {
-  const container = document.getElementById("categories");
-  container.innerHTML = "";
-  allCategories.forEach(cat => {
-    const btn = document.createElement("button");
-    btn.className = "cat-btn" + (cat === activeCategory ? " active" : "");
-    btn.textContent = cat;
-    btn.addEventListener("click", () => {
-      activeCategory = cat;
-      render();
-    });
-    container.appendChild(btn);
+/* speech: uses the device's own voices; Tajik is offered only where a Tajik voice exists */
+const VOICE = {en:'en',ru:'ru',tg:'tg'};
+const hasVoice = l => 'speechSynthesis' in window && speechSynthesis.getVoices().some(v=>v.lang.toLowerCase().startsWith(VOICE[l]));
+function say(text, l, btn){
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text), v = speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(VOICE[l]));
+  if (v) u.voice = v; u.lang = v ? v.lang : l; u.rate = .92;
+  btn?.classList.add('playing'); u.onend = u.onerror = () => btn?.classList.remove('playing');
+  speechSynthesis.speak(u);
+}
+if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => render();
+
+const ICON = {
+  play:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',
+  copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
+  star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>'
+};
+function cats(){
+  const box = $('cats'); box.textContent='';
+  const list = ['All', ...new Set(phrases.map(p=>p.category)), 'Saved'];
+  list.forEach(c=>{
+    const n = c==='All'?phrases.length:c==='Saved'?saved.size:phrases.filter(p=>p.category===c).length;
+    const b = document.createElement('button'); b.type='button'; b.className='cat'+(c===cat?' on':''); b.setAttribute('role','tab'); b.setAttribute('aria-selected',String(c===cat));
+    b.innerHTML = (c==='Saved'?'☆ ':'')+esc(catName(c))+'<b>'+n+'</b>';
+    b.onclick = () => { cat=c; render(); }; box.appendChild(b);
   });
 }
-
-// ─────────────────────────────────────────────
-//  FILTER
-// ─────────────────────────────────────────────
-function getFiltered() {
-  const q = searchQuery.trim().toLowerCase();
-  return phrases.filter(p => {
-    const matchCat = activeCategory === "All" || p.category === activeCategory;
-    const matchSearch = !q ||
-      p.en.toLowerCase().includes(q) ||
-      p.ru.toLowerCase().includes(q) ||
-      p.tg.toLowerCase().includes(q);
-    return matchCat && matchSearch;
-  });
-}
-
-// ─────────────────────────────────────────────
-//  HIGHLIGHT search term
-// ─────────────────────────────────────────────
-function highlight(text) {
-  if (!searchQuery.trim()) return text;
-  const q = searchQuery.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const regex = new RegExp(`(${q})`, 'gi');
-  return text.replace(regex, '<mark style="background:rgba(201,168,76,0.3);color:var(--gold);border-radius:2px;padding:0 2px;">$1</mark>');
-}
-
-// ─────────────────────────────────────────────
-//  RENDER GRID
-// ─────────────────────────────────────────────
-function render() {
-  renderCategories();
-
-  const filtered = getFiltered();
-  const grid = document.getElementById("grid");
-  const stats = document.getElementById("stats");
-
-  stats.textContent = `${filtered.length} of ${phrases.length} phrases`;
-
-  grid.innerHTML = "";
-
-  if (filtered.length === 0) {
-    grid.innerHTML = `
-      <div class="empty">
-        <div class="empty-icon">◈</div>
-        <p>No phrases found for "${searchQuery}"</p>
-      </div>`;
-    return;
+function render(){
+  cats();
+  const items = filtered(), grid = $('grid'); grid.textContent='';
+  $('count').textContent = `${items.length} ${t('of')} ${phrases.length} ${t('phrases')}`;
+  if (!items.length){
+    grid.innerHTML = `<div class="empty"><b>${esc(cat==='Saved'&&!query?t('saved'):t('nothing'))}</b>${esc(cat==='Saved'&&!query?t('noSaved'):t('tryOther'))}</div>`; return;
   }
-
-  filtered.forEach((phrase, i) => {
-    const card = document.createElement("div");
-    card.className = "card";
-    card.style.animationDelay = `${Math.min(i * 20, 300)}ms`;
-    card.innerHTML = `
-      <div class="card-category">${phrase.category}</div>
-      <div class="phrase-row">
-        <span class="lang-label en">EN</span>
-        <span class="phrase-text">${highlight(phrase.en)}</span>
-      </div>
-      <div class="phrase-row">
-        <span class="lang-label ru">RU</span>
-        <span class="phrase-text ru">${highlight(phrase.ru)}</span>
-      </div>
-      <div class="phrase-row">
-        <span class="lang-label tg">TG</span>
-        <span class="phrase-text tg">${highlight(phrase.tg)}</span>
-      </div>
-    `;
-    grid.appendChild(card);
+  const canTg = hasVoice('tg');
+  items.forEach((p,i)=>{
+    const c = document.createElement('article'); c.className='card'; c.style.animationDelay = Math.min(i*18,260)+'ms';
+    const rows = ['en','ru','tg'].map(l=>`<div class="line"><span class="lc ${l}">${l==='tg'?'TJ':l.toUpperCase()}</span><span class="tx ${l}" lang="${l}">${mark(p[l])}</span>${l!=='tg'||canTg?`<button class="ic" data-say="${l}" aria-label="${esc(t('listen'))}">${ICON.play}</button>`:'<span></span>'}</div>`).join('');
+    c.innerHTML = `<div class="chead"><span class="eyebrow">${esc(catName(p.category))}</span><span><button class="ic" data-copy aria-label="${esc(t('copy'))}">${ICON.copy}</button><button class="ic${saved.has(p.id)?' saved':''}" data-save aria-pressed="${saved.has(p.id)}" aria-label="${esc(t('save'))}">${ICON.star}</button></span></div>${rows}`;
+    c.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(p[b.dataset.say],b.dataset.say,b));
+    c.querySelector('[data-copy]').onclick = () => copy(`${p.en}\n${p.ru}\n${p.tg}`);
+    c.querySelector('[data-save]').onclick = e => { const b=e.currentTarget; saved.has(p.id)?saved.delete(p.id):saved.add(p.id); store.set('pb.saved',[...saved]);
+      b.classList.toggle('saved',saved.has(p.id)); b.setAttribute('aria-pressed',String(saved.has(p.id))); cats(); if (cat==='Saved') render(); };
+    grid.appendChild(c);
   });
 }
+function toast(m){ const e=$('toast'); e.textContent=m; e.classList.add('on'); clearTimeout(toast.h); toast.h=setTimeout(()=>e.classList.remove('on'),1500); }
+async function copy(s){ try{ await navigator.clipboard.writeText(s); toast(t('copied')); }catch(e){} }
 
-// ─────────────────────────────────────────────
-//  EVENT: Search
-// ─────────────────────────────────────────────
-document.getElementById("search").addEventListener("input", (e) => {
-  searchQuery = e.target.value;
+/* ---------- flashcards ---------- */
+let deck = [], pos = 0, known = 0;
+const shuffle = a => { for (let i=a.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]; } return a; };
+function openPractice(){
+  const src = filtered(); deck = shuffle((src.length?src:phrases).slice()).slice(0,12); pos=0; known=0;
+  $('pt').textContent = `${t('session')} · ${catName(cat)}`; $('dlg').classList.add('on'); card();
+}
+function card(){
+  const body = $('pbody'); $('bar').style.width = (pos/deck.length*100)+'%';
+  if (pos >= deck.length){
+    body.innerHTML = `<div class="done"><span class="eyebrow">${esc(t('doneT'))}</span><b>${known}/${deck.length}</b><span style="color:var(--dim)">${esc(t('doneP'))}</span></div><div class="pbtns" style="grid-template-columns:1fr"><button class="ok" id="again" type="button">${esc(t('restart'))}</button></div>`;
+    $('again').onclick = openPractice; $('again').focus(); return;
+  }
+  const [a,b] = $('dir').value.split('-'), p = deck[pos];
+  body.innerHTML = `<div class="flash" id="fl" tabindex="0" role="button"><div><div class="q" lang="${a}">${esc(p[a])}</div><div class="a" lang="${b}">${esc(p[b])}</div><div class="hint">${esc(t('reveal'))}</div></div></div>
+    <div class="pbtns"><button id="no" type="button" disabled>${esc(t('again'))}</button><button class="ok" id="yes" type="button" disabled>${esc(t('know'))}</button></div>`;
+  const fl = $('fl'), reveal = () => { fl.classList.add('open'); $('no').disabled=$('yes').disabled=false; if (b!=='tg'||hasVoice('tg')) say(p[b],b); };
+  fl.onclick = reveal; fl.onkeydown = e => { if (e.key===' '||e.key==='Enter'){ e.preventDefault(); reveal(); } };
+  $('yes').onclick = () => { known++; pos++; card(); };
+  $('no').onclick = () => { deck.push(p); pos++; card(); };
+  fl.focus();
+}
+function closePractice(){ $('dlg').classList.remove('on'); if ('speechSynthesis' in window) speechSynthesis.cancel(); $('practice').focus(); }
+
+/* ---------- language ---------- */
+function setLang(l){
+  L = T[l]?l:'en'; document.documentElement.lang = L; store.set('pb.lang',L);
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll('[data-t-html]').forEach(e=>e.innerHTML=t(e.dataset.tHtml));
+  document.querySelectorAll('[data-t-ph]').forEach(e=>e.placeholder=t(e.dataset.tPh));
+  document.querySelectorAll('[data-t-aria]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.tAria)));
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===L)));
   render();
-});
+}
 
-// ─────────────────────────────────────────────
-//  INIT
-// ─────────────────────────────────────────────
-render();
+$('q').addEventListener('input', e => { query = e.target.value; render(); });
+$('practice').onclick = openPractice;
+$('close').onclick = closePractice;
+$('dir').onchange = () => { pos = Math.min(pos, deck.length); card(); };
+$('dlg').addEventListener('click', e => { if (e.target.id==='dlg') closePractice(); });
+document.addEventListener('keydown', e => {
+  if (e.key==='Escape' && $('dlg').classList.contains('on')) closePractice();
+  else if (e.key==='/' && document.activeElement.tagName!=='INPUT'){ e.preventDefault(); $('q').focus(); }
+});
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+setLang(L);
+})();
 </script>
 </body>
 </html>

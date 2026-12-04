@@ -14,12 +14,13 @@ A clean, fast, open-source phrasebook for **English**, **Russian**, and **Tajik*
 
 ## Features
 
-- 🔍 **Search in any language** — type English, Russian, or Tajik and results appear instantly
-- 🗂️ **Category filter** — browse by Greetings, Basics, Numbers, Travel, Food, Everyday, Emergency, and more
-- ✨ **Search highlighting** — matched words are highlighted in results
-- 📱 **Fully responsive** — works on mobile and desktop
-- ⚡ **Zero dependencies** — one single HTML file, no build tools needed
-- 🌙 **Dark theme** — easy on the eyes
+- 🔍 **Search in any language** — English, Russian or Tajik; Tajik letters are matched loosely, so `хуш` also finds `ҳуш`
+- 🗂️ **10 categories** with counts — Greetings, Basics, Numbers, Time, Travel, Food, Everyday, Family, Shopping, Emergency
+- 🔊 **Listen** — pronunciation through the device's own voices
+- ☆ **Save phrases** — kept in your browser, in their own Saved list
+- 🃏 **Flashcard practice** — rounds of 12 from any category, EN→TJ, RU→TJ, TJ→EN or TJ→RU
+- 🌐 **Tajik, Russian and English interface**
+- ⚡ **Zero dependencies** — one HTML file
 
 ---
 
